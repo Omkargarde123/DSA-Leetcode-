@@ -1,11 +1,16 @@
+#include <algorithm>
+#include <vector>
+
+using namespace std;
+
 class Solution {
 public:
-    int minMoves(std::vector<int>& nums) {
-        int max_val = *std::max_element(nums.begin(), nums.end());
-        int moves = 0;
-        for (int num : nums) {
-            moves += (max_val - num);
+    int minMoves(vector<int>& nums) {
+        int maxVal = *max_element(nums.begin(), nums.end());
+        long long moves = 0;
+        for (int x : nums) {
+            moves += maxVal - x;
         }
-        return moves;
+        return static_cast<int>(moves);
     }
 };
